@@ -1,0 +1,78 @@
+== key ==
+PASS  derived Ed25519 public key matches keys.json (published test key)
+
+== normative rc.2 suite vectors ==
+PASS  (a) canonical bytes byte-for-byte
+PASS  (a) expected_sha256
+PASS  (h) nfc-composed-vs-decomposed
+PASS  (h) nfc-composed-vs-decomposed
+PASS  (h) key-order-utf16-code-units
+PASS  (h) integer-representation
+PASS  (h) strings-verbatim
+PASS  (h) nested-sorting
+
+== /tmp/aep/vectors/v1.0.3-rc.2/b-chain.json ==
+  seq 1 discovery: canon=true hash=true link=true sig=true
+  seq 2 referral: canon=true hash=true link=true sig=true
+  seq 3 intent: canon=true hash=true link=true sig=true
+  seq 4 delegation: canon=true hash=true link=true sig=true
+  seq 5 policy: canon=true hash=true link=true sig=true
+  seq 6 cart: canon=true hash=true link=true sig=true
+  seq 7 authorization: canon=true hash=true link=true sig=true
+  seq 8 fulfillment: canon=true hash=true link=true sig=true
+PASS  canonical bytes reproduced (RFC 8785 + NFC)
+PASS  hash recomputation matches stored current_hash
+PASS  hash_chain_intact (previous_hash linkage)
+PASS  signatures_valid (Ed25519 over raw digest bytes)
+PASS  sealed_bundle_hash == authorization current_hash (seal at authorization, §2.5)
+PASS  chain_complete (8 artifacts for ai_referral_agent_session)
+
+== external-profile pair ==
+
+== vector-p-valid-chain-unmet-criterion.json ==
+  seq 1 discovery: canon=true hash=true link=true sig=true
+  seq 2 referral: canon=true hash=true link=true sig=true
+  seq 3 intent: canon=true hash=true link=true sig=true
+  seq 4 delegation: canon=true hash=true link=true sig=true
+  seq 5 policy: canon=true hash=true link=true sig=true
+  seq 6 cart: canon=true hash=true link=true sig=true
+  seq 7 authorization: canon=true hash=true link=true sig=true
+  seq 8 fulfillment: canon=true hash=true link=true sig=true
+PASS  canonical bytes reproduced (RFC 8785 + NFC)
+PASS  hash recomputation matches stored current_hash
+PASS  hash_chain_intact (previous_hash linkage)
+PASS  signatures_valid (Ed25519 over raw digest bytes)
+PASS  sealed_bundle_hash == authorization current_hash (seal at authorization, §2.5)
+PASS  chain_complete (8 artifacts for ai_referral_agent_session)
+PASS  recorded delivered digest equals sha256 of the delivered bytes
+  criterion (sealed at intent, seq 3): sha256:71a198dd48ae129898fd00a8fe8c43eb980d44cfe4c0288b2aea445161542eb7
+  observed  (recorded at fulfillment): sha256:33cbba65cae87963b552f0c0dd3094c2ca9f572578bc0ceead39f238d1b6ae78
+  core result:    {"valid":true,"hash_chain_intact":true,"signatures_valid":true,"chain_complete":true}
+  profile verdict: delivery fails the agreed digest criterion
+PASS  core result matches expected_core_result
+PASS  profile verdict matches expected_profile_verdict
+
+== vector-c-valid-chain-matching-control.json ==
+  seq 1 discovery: canon=true hash=true link=true sig=true
+  seq 2 referral: canon=true hash=true link=true sig=true
+  seq 3 intent: canon=true hash=true link=true sig=true
+  seq 4 delegation: canon=true hash=true link=true sig=true
+  seq 5 policy: canon=true hash=true link=true sig=true
+  seq 6 cart: canon=true hash=true link=true sig=true
+  seq 7 authorization: canon=true hash=true link=true sig=true
+  seq 8 fulfillment: canon=true hash=true link=true sig=true
+PASS  canonical bytes reproduced (RFC 8785 + NFC)
+PASS  hash recomputation matches stored current_hash
+PASS  hash_chain_intact (previous_hash linkage)
+PASS  signatures_valid (Ed25519 over raw digest bytes)
+PASS  sealed_bundle_hash == authorization current_hash (seal at authorization, §2.5)
+PASS  chain_complete (8 artifacts for ai_referral_agent_session)
+PASS  recorded delivered digest equals sha256 of the delivered bytes
+  criterion (sealed at intent, seq 3): sha256:33cbba65cae87963b552f0c0dd3094c2ca9f572578bc0ceead39f238d1b6ae78
+  observed  (recorded at fulfillment): sha256:33cbba65cae87963b552f0c0dd3094c2ca9f572578bc0ceead39f238d1b6ae78
+  core result:    {"valid":true,"hash_chain_intact":true,"signatures_valid":true,"chain_complete":true}
+  profile verdict: delivery meets the agreed digest criterion
+PASS  core result matches expected_core_result
+PASS  profile verdict matches expected_profile_verdict
+
+ALL CHECKS PASSED

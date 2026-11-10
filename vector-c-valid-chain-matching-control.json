@@ -1,0 +1,297 @@
+{
+  "description": "Vector C (control): identical setup to vector P, but the agreed expected digest equals the digest of the actually delivered bytes. Expected outcomes: AEP core \"evidence chain valid\" (§5), plus profile verdict \"delivery meets the agreed digest criterion\". The matching-digest control for the pair (Discussion #114).",
+  "spec_version": "aep-1.0.3-rc.2",
+  "transaction_type": "ai_referral_agent_session",
+  "application_profile": {
+    "profile_id": "aep-app-profile/delivery-digest-criterion",
+    "profile_version": "0.1.0",
+    "profile_document": "profile.delivery-digest-criterion.json",
+    "criterion_field": "intent.payload.expected_delivery_artifact_digest",
+    "observed_field": "fulfillment.payload.delivered_artifact_digest",
+    "delivered_bytes_file": "delivered-artifact.json",
+    "expected_bytes_file": "expected-artifact.json",
+    "expected_core_result": {
+      "valid": true,
+      "hash_chain_intact": true,
+      "signatures_valid": true,
+      "chain_complete": true
+    },
+    "expected_profile_verdict": "delivery meets the agreed digest criterion"
+  },
+  "ed25519_public_key_base64": "ebVWLo/mVPlAeLES6KmLp5AfhTrmlb7X4OORC60ElmQ=",
+  "sealed_bundle_hash": "sha256:9baf481016245e53eb3dd80fe86811d9b472a0a73cc88eb16b39858d33b236e8",
+  "artifacts": [
+    {
+      "sequence_number": 1,
+      "artifact_type": "discovery",
+      "hash_input": {
+        "artifact_type": "discovery",
+        "actor_type": "agent",
+        "actor_id": "chatgpt",
+        "interaction_channel": "text_chat",
+        "payload": {
+          "platform": "chatgpt",
+          "attribution_method": "url_params",
+          "attribution_confidence": "high",
+          "product_url_cited": "https://merchant.example/products/precis-firmware-2.4",
+          "captured_at": "2026-11-06T12:00:00Z",
+          "idempotency_key": "ddv-discovery-001"
+        },
+        "metadata": {
+          "merchant_id": "acct_vector_merchant",
+          "spec_version": "aep-1.0.3-rc.2"
+        },
+        "previous_hash": null,
+        "timestamp": "2026-11-06T12:00:00Z"
+      },
+      "canonical_json": "{\"actor_id\":\"chatgpt\",\"actor_type\":\"agent\",\"artifact_type\":\"discovery\",\"interaction_channel\":\"text_chat\",\"metadata\":{\"merchant_id\":\"acct_vector_merchant\",\"spec_version\":\"aep-1.0.3-rc.2\"},\"payload\":{\"attribution_confidence\":\"high\",\"attribution_method\":\"url_params\",\"captured_at\":\"2026-11-06T12:00:00Z\",\"idempotency_key\":\"ddv-discovery-001\",\"platform\":\"chatgpt\",\"product_url_cited\":\"https://merchant.example/products/precis-firmware-2.4\"},\"previous_hash\":null,\"timestamp\":\"2026-11-06T12:00:00Z\"}",
+      "current_hash": "sha256:3f0753659ca1e5af1aae34d14a94d561f723000946c44c49a03cfcf8f709f104",
+      "server_signature": "kZwhQrMRTGqDIEbpMknnXoYlTzY32+3q7hbZPtSsVIyqNI9Qe17ji5xMJLJvUCz3YkrDPB7nbWowU7zDMzwBAQ=="
+    },
+    {
+      "sequence_number": 2,
+      "artifact_type": "referral",
+      "hash_input": {
+        "artifact_type": "referral",
+        "actor_type": "user",
+        "actor_id": "hmac:17cea3b9fc5c31e33f4c1771beffd6396675e2cdf75c02d40975e3e2c0db843f",
+        "interaction_channel": "text_chat",
+        "payload": {
+          "referral_event_id": "f1e2d3c4-b5a6-47b8-89c0-d1e2f3a4b5c6",
+          "consumer_ip_hash": "sha256:ecaeaaa1a38a6b2552870c2387750a9ce633bf3b7c8eb5f0bffc172bf5225622",
+          "consumer_ip_country": "US",
+          "user_agent_hash": "sha256:630735810114fa622713622cfbe8a76243d8344ac325636e5520018df64f7409",
+          "consent_gpc": false,
+          "consent_cookie": "granted",
+          "captured_at": "2026-11-06T12:01:00Z",
+          "idempotency_key": "ddv-referral-001"
+        },
+        "metadata": {
+          "merchant_id": "acct_vector_merchant",
+          "spec_version": "aep-1.0.3-rc.2"
+        },
+        "previous_hash": "sha256:3f0753659ca1e5af1aae34d14a94d561f723000946c44c49a03cfcf8f709f104",
+        "timestamp": "2026-11-06T12:01:00Z"
+      },
+      "canonical_json": "{\"actor_id\":\"hmac:17cea3b9fc5c31e33f4c1771beffd6396675e2cdf75c02d40975e3e2c0db843f\",\"actor_type\":\"user\",\"artifact_type\":\"referral\",\"interaction_channel\":\"text_chat\",\"metadata\":{\"merchant_id\":\"acct_vector_merchant\",\"spec_version\":\"aep-1.0.3-rc.2\"},\"payload\":{\"captured_at\":\"2026-11-06T12:01:00Z\",\"consent_cookie\":\"granted\",\"consent_gpc\":false,\"consumer_ip_country\":\"US\",\"consumer_ip_hash\":\"sha256:ecaeaaa1a38a6b2552870c2387750a9ce633bf3b7c8eb5f0bffc172bf5225622\",\"idempotency_key\":\"ddv-referral-001\",\"referral_event_id\":\"f1e2d3c4-b5a6-47b8-89c0-d1e2f3a4b5c6\",\"user_agent_hash\":\"sha256:630735810114fa622713622cfbe8a76243d8344ac325636e5520018df64f7409\"},\"previous_hash\":\"sha256:3f0753659ca1e5af1aae34d14a94d561f723000946c44c49a03cfcf8f709f104\",\"timestamp\":\"2026-11-06T12:01:00Z\"}",
+      "current_hash": "sha256:a6be57fdd26aa4a4ed901d088fd3497db606faa73cd5cdb31ab2095c041ef558",
+      "server_signature": "jvAEmrovfzgF1PnpxqzJgzBMl7NrUKKEPZnumV8vHUI2V8sGNkoOtD53tbw4wXipWHmwLVRyDx24R/hkexakCw=="
+    },
+    {
+      "sequence_number": 3,
+      "artifact_type": "intent",
+      "hash_input": {
+        "artifact_type": "intent",
+        "actor_type": "agent",
+        "actor_id": "chatgpt",
+        "interaction_channel": "text_chat",
+        "payload": {
+          "intent_id": "0a1b2c3d-4e5f-46a7-b8c9-d0e1f2a3b4c5",
+          "product_id": "precis-firmware-2.4",
+          "product_name": "Précis Firmware 2.4 (digital delivery)",
+          "quantity": 1,
+          "unit_price": 4900,
+          "currency": "USD",
+          "price_displayed_at": "2026-11-06T12:02:00Z",
+          "expected_delivery_artifact_digest": "sha256:33cbba65cae87963b552f0c0dd3094c2ca9f572578bc0ceead39f238d1b6ae78",
+          "captured_at": "2026-11-06T12:02:00Z",
+          "idempotency_key": "ddv-intent-001"
+        },
+        "metadata": {
+          "merchant_id": "acct_vector_merchant",
+          "spec_version": "aep-1.0.3-rc.2"
+        },
+        "previous_hash": "sha256:a6be57fdd26aa4a4ed901d088fd3497db606faa73cd5cdb31ab2095c041ef558",
+        "timestamp": "2026-11-06T12:02:00Z"
+      },
+      "canonical_json": "{\"actor_id\":\"chatgpt\",\"actor_type\":\"agent\",\"artifact_type\":\"intent\",\"interaction_channel\":\"text_chat\",\"metadata\":{\"merchant_id\":\"acct_vector_merchant\",\"spec_version\":\"aep-1.0.3-rc.2\"},\"payload\":{\"captured_at\":\"2026-11-06T12:02:00Z\",\"currency\":\"USD\",\"expected_delivery_artifact_digest\":\"sha256:33cbba65cae87963b552f0c0dd3094c2ca9f572578bc0ceead39f238d1b6ae78\",\"idempotency_key\":\"ddv-intent-001\",\"intent_id\":\"0a1b2c3d-4e5f-46a7-b8c9-d0e1f2a3b4c5\",\"price_displayed_at\":\"2026-11-06T12:02:00Z\",\"product_id\":\"precis-firmware-2.4\",\"product_name\":\"Précis Firmware 2.4 (digital delivery)\",\"quantity\":1,\"unit_price\":4900},\"previous_hash\":\"sha256:a6be57fdd26aa4a4ed901d088fd3497db606faa73cd5cdb31ab2095c041ef558\",\"timestamp\":\"2026-11-06T12:02:00Z\"}",
+      "current_hash": "sha256:fe1dcab2f39b881f0cd780af254daae4cc4b3ab1d64a8a70e82029c3bc59b894",
+      "server_signature": "X9jFc5mB220nAsPf6YLLyJ2fMF8PMqCTyzMb/km6R9Uf3SgJrx6sBzNtLuyLz7JidhQPawXD0DTYt8AbHK56DA=="
+    },
+    {
+      "sequence_number": 4,
+      "artifact_type": "delegation",
+      "hash_input": {
+        "artifact_type": "delegation",
+        "actor_type": "agent",
+        "actor_id": "chatgpt",
+        "interaction_channel": "text_chat",
+        "payload": {
+          "protocol_metadata": {
+            "protocol": "GENERIC",
+            "protocol_version": "1.0",
+            "captured_at": "2026-11-06T12:03:00Z",
+            "agent_identity": null,
+            "consumer_authorization": null,
+            "session_binding_acp": null,
+            "session_binding_ucp": null,
+            "tool_invocation": null,
+            "http_payment": null,
+            "request_binding": null
+          }
+        },
+        "metadata": {
+          "merchant_id": "acct_vector_merchant",
+          "spec_version": "aep-1.0.3-rc.2"
+        },
+        "previous_hash": "sha256:fe1dcab2f39b881f0cd780af254daae4cc4b3ab1d64a8a70e82029c3bc59b894",
+        "timestamp": "2026-11-06T12:03:00Z"
+      },
+      "canonical_json": "{\"actor_id\":\"chatgpt\",\"actor_type\":\"agent\",\"artifact_type\":\"delegation\",\"interaction_channel\":\"text_chat\",\"metadata\":{\"merchant_id\":\"acct_vector_merchant\",\"spec_version\":\"aep-1.0.3-rc.2\"},\"payload\":{\"protocol_metadata\":{\"agent_identity\":null,\"captured_at\":\"2026-11-06T12:03:00Z\",\"consumer_authorization\":null,\"http_payment\":null,\"protocol\":\"GENERIC\",\"protocol_version\":\"1.0\",\"request_binding\":null,\"session_binding_acp\":null,\"session_binding_ucp\":null,\"tool_invocation\":null}},\"previous_hash\":\"sha256:fe1dcab2f39b881f0cd780af254daae4cc4b3ab1d64a8a70e82029c3bc59b894\",\"timestamp\":\"2026-11-06T12:03:00Z\"}",
+      "current_hash": "sha256:7575b4ffe9fdfd73d840938932a2293ff1f7719c062317c213bb948514a68d87",
+      "server_signature": "+bLHYsGH0xkS+pwgiqxrhQiBXl9hqT4kA7GJXkQmQYsTYCgAviRW4PZoILNmOFnW4xtPrDIBrv1FV96SnWjkCg=="
+    },
+    {
+      "sequence_number": 5,
+      "artifact_type": "policy",
+      "hash_input": {
+        "artifact_type": "policy",
+        "actor_type": "merchant",
+        "actor_id": "acct_vector_merchant",
+        "interaction_channel": null,
+        "payload": {
+          "decision_id": "1b2c3d4e-5f6a-47b8-c9d0-e1f2a3b4c5d6",
+          "policy_engine_vendor": "a-comm",
+          "policy_version": "default-v1",
+          "outcome": "approved",
+          "escalated": false,
+          "risk_score": 0,
+          "rules_triggered": [],
+          "evaluated_at": "2026-11-06T12:04:00Z",
+          "captured_at": "2026-11-06T12:04:00Z",
+          "idempotency_key": "ddv-policy-001"
+        },
+        "metadata": {
+          "merchant_id": "acct_vector_merchant",
+          "spec_version": "aep-1.0.3-rc.2"
+        },
+        "previous_hash": "sha256:7575b4ffe9fdfd73d840938932a2293ff1f7719c062317c213bb948514a68d87",
+        "timestamp": "2026-11-06T12:04:00Z"
+      },
+      "canonical_json": "{\"actor_id\":\"acct_vector_merchant\",\"actor_type\":\"merchant\",\"artifact_type\":\"policy\",\"interaction_channel\":null,\"metadata\":{\"merchant_id\":\"acct_vector_merchant\",\"spec_version\":\"aep-1.0.3-rc.2\"},\"payload\":{\"captured_at\":\"2026-11-06T12:04:00Z\",\"decision_id\":\"1b2c3d4e-5f6a-47b8-c9d0-e1f2a3b4c5d6\",\"escalated\":false,\"evaluated_at\":\"2026-11-06T12:04:00Z\",\"idempotency_key\":\"ddv-policy-001\",\"outcome\":\"approved\",\"policy_engine_vendor\":\"a-comm\",\"policy_version\":\"default-v1\",\"risk_score\":0,\"rules_triggered\":[]},\"previous_hash\":\"sha256:7575b4ffe9fdfd73d840938932a2293ff1f7719c062317c213bb948514a68d87\",\"timestamp\":\"2026-11-06T12:04:00Z\"}",
+      "current_hash": "sha256:f923751d844e45fb2da25bb774ee51d8afce5138494f5fc8d69c85d5847079ff",
+      "server_signature": "vcsdvzfkhuZcQnXna5OhEtfzX0x+I+Q95kpt2wxhm7VwwHOrUqVFWdmahmgbbffubS1iCO5J4Yhd9Iku06tZBg=="
+    },
+    {
+      "sequence_number": 6,
+      "artifact_type": "cart",
+      "hash_input": {
+        "artifact_type": "cart",
+        "actor_type": "user",
+        "actor_id": "hmac:17cea3b9fc5c31e33f4c1771beffd6396675e2cdf75c02d40975e3e2c0db843f",
+        "interaction_channel": "text_chat",
+        "payload": {
+          "cart_id": "2c3d4e5f-6a7b-48c9-d0e1-f2a3b4c5d6e7",
+          "confirmed": true,
+          "items": [
+            {
+              "product_id": "precis-firmware-2.4",
+              "product_name": "Précis Firmware 2.4 (digital delivery)",
+              "quantity": 1,
+              "unit_price": 4900
+            }
+          ],
+          "subtotal": 4900,
+          "shipping": 0,
+          "tax": 0,
+          "discounts": 0,
+          "total": 4900,
+          "currency": "USD",
+          "shipping_address_hash": "sha256:6a5b6b48de01943fb6021011079d975ef78b9a8089b71ff0cfb7a9de6c92d6a8",
+          "billing_address_hash": "sha256:6a5b6b48de01943fb6021011079d975ef78b9a8089b71ff0cfb7a9de6c92d6a8",
+          "payment_method_token": "pm_ddv_token_001",
+          "cart_confirmed_at": "2026-11-06T12:05:00Z",
+          "captured_at": "2026-11-06T12:05:00Z",
+          "idempotency_key": "ddv-cart-001"
+        },
+        "metadata": {
+          "merchant_id": "acct_vector_merchant",
+          "spec_version": "aep-1.0.3-rc.2"
+        },
+        "previous_hash": "sha256:f923751d844e45fb2da25bb774ee51d8afce5138494f5fc8d69c85d5847079ff",
+        "timestamp": "2026-11-06T12:05:00Z"
+      },
+      "canonical_json": "{\"actor_id\":\"hmac:17cea3b9fc5c31e33f4c1771beffd6396675e2cdf75c02d40975e3e2c0db843f\",\"actor_type\":\"user\",\"artifact_type\":\"cart\",\"interaction_channel\":\"text_chat\",\"metadata\":{\"merchant_id\":\"acct_vector_merchant\",\"spec_version\":\"aep-1.0.3-rc.2\"},\"payload\":{\"billing_address_hash\":\"sha256:6a5b6b48de01943fb6021011079d975ef78b9a8089b71ff0cfb7a9de6c92d6a8\",\"captured_at\":\"2026-11-06T12:05:00Z\",\"cart_confirmed_at\":\"2026-11-06T12:05:00Z\",\"cart_id\":\"2c3d4e5f-6a7b-48c9-d0e1-f2a3b4c5d6e7\",\"confirmed\":true,\"currency\":\"USD\",\"discounts\":0,\"idempotency_key\":\"ddv-cart-001\",\"items\":[{\"product_id\":\"precis-firmware-2.4\",\"product_name\":\"Précis Firmware 2.4 (digital delivery)\",\"quantity\":1,\"unit_price\":4900}],\"payment_method_token\":\"pm_ddv_token_001\",\"shipping\":0,\"shipping_address_hash\":\"sha256:6a5b6b48de01943fb6021011079d975ef78b9a8089b71ff0cfb7a9de6c92d6a8\",\"subtotal\":4900,\"tax\":0,\"total\":4900},\"previous_hash\":\"sha256:f923751d844e45fb2da25bb774ee51d8afce5138494f5fc8d69c85d5847079ff\",\"timestamp\":\"2026-11-06T12:05:00Z\"}",
+      "current_hash": "sha256:cec01abf36eb2116128ccc89a0c72b0c4a38746b03c063d9b764b40ad1b3d055",
+      "server_signature": "3Oa8h8rcPds4t9abHYTdQnjOsg7ZRhuq7YQ43SuwrwiCrN458kd/qGMA8HRrLlgz8o3SYQrOlaIdBrACAco8CA=="
+    },
+    {
+      "sequence_number": 7,
+      "artifact_type": "authorization",
+      "hash_input": {
+        "artifact_type": "authorization",
+        "actor_type": "psp",
+        "actor_id": "stripe",
+        "interaction_channel": null,
+        "payload": {
+          "psp": "stripe",
+          "payment_intent_id": "pi_ddv_001",
+          "charge_id": "ch_ddv_001",
+          "payment_method_token": "pm_ddv_token_001",
+          "payment_method_type": "card",
+          "result": "approved",
+          "amount": 4900,
+          "currency": "USD",
+          "auth_code": "AUTH02",
+          "authorized_at": "2026-11-06T12:06:00Z",
+          "settlement_rail": "card",
+          "stablecoin": null,
+          "network_transaction_id": "MCC0000000002",
+          "card_brand": "visa",
+          "card_last4": "4242",
+          "card_funding": "credit",
+          "card_country": "US",
+          "avs_result": "Y",
+          "cvv_result": "M",
+          "three_ds_result": "not_applicable",
+          "three_ds_version": null,
+          "fraud_score": null,
+          "fraud_engine": null
+        },
+        "metadata": {
+          "merchant_id": "acct_vector_merchant",
+          "spec_version": "aep-1.0.3-rc.2"
+        },
+        "previous_hash": "sha256:cec01abf36eb2116128ccc89a0c72b0c4a38746b03c063d9b764b40ad1b3d055",
+        "timestamp": "2026-11-06T12:06:00Z"
+      },
+      "canonical_json": "{\"actor_id\":\"stripe\",\"actor_type\":\"psp\",\"artifact_type\":\"authorization\",\"interaction_channel\":null,\"metadata\":{\"merchant_id\":\"acct_vector_merchant\",\"spec_version\":\"aep-1.0.3-rc.2\"},\"payload\":{\"amount\":4900,\"auth_code\":\"AUTH02\",\"authorized_at\":\"2026-11-06T12:06:00Z\",\"avs_result\":\"Y\",\"card_brand\":\"visa\",\"card_country\":\"US\",\"card_funding\":\"credit\",\"card_last4\":\"4242\",\"charge_id\":\"ch_ddv_001\",\"currency\":\"USD\",\"cvv_result\":\"M\",\"fraud_engine\":null,\"fraud_score\":null,\"network_transaction_id\":\"MCC0000000002\",\"payment_intent_id\":\"pi_ddv_001\",\"payment_method_token\":\"pm_ddv_token_001\",\"payment_method_type\":\"card\",\"psp\":\"stripe\",\"result\":\"approved\",\"settlement_rail\":\"card\",\"stablecoin\":null,\"three_ds_result\":\"not_applicable\",\"three_ds_version\":null},\"previous_hash\":\"sha256:cec01abf36eb2116128ccc89a0c72b0c4a38746b03c063d9b764b40ad1b3d055\",\"timestamp\":\"2026-11-06T12:06:00Z\"}",
+      "current_hash": "sha256:9baf481016245e53eb3dd80fe86811d9b472a0a73cc88eb16b39858d33b236e8",
+      "server_signature": "kTfJvR+Jo6MBhWnCXbAKNSkFeHAVTngITMz7ImZRfqE3NadSfX0UbK7vXliYqDr7z2V/aa8C/fsI2bkRsZkqBw=="
+    },
+    {
+      "sequence_number": 8,
+      "artifact_type": "fulfillment",
+      "hash_input": {
+        "artifact_type": "fulfillment",
+        "actor_type": "fulfillment_provider",
+        "actor_id": "merchant_cdn",
+        "interaction_channel": null,
+        "payload": {
+          "fulfillment_id": "3d4e5f6a-7b8c-49d0-e1f2-a3b4c5d6e7f8",
+          "platform_order_id": "ord_ddv_001",
+          "carrier": "merchant_cdn",
+          "tracking_number": "dl_9f8e7d6c5b4a3",
+          "tracking_url": "https://merchant.example/downloads/dl_9f8e7d6c5b4a3",
+          "status": "delivered",
+          "shipped_at": "2026-11-06T12:06:30Z",
+          "delivered_at": "2026-11-06T12:07:05Z",
+          "delivery_address_hash": "sha256:6a5b6b48de01943fb6021011079d975ef78b9a8089b71ff0cfb7a9de6c92d6a8",
+          "delivery_address_match": true,
+          "delivered_artifact_digest": "sha256:33cbba65cae87963b552f0c0dd3094c2ca9f572578bc0ceead39f238d1b6ae78",
+          "captured_at": "2026-11-06T12:07:10Z",
+          "idempotency_key": "ddv-fulfillment-001"
+        },
+        "metadata": {
+          "merchant_id": "acct_vector_merchant",
+          "spec_version": "aep-1.0.3-rc.2"
+        },
+        "previous_hash": "sha256:9baf481016245e53eb3dd80fe86811d9b472a0a73cc88eb16b39858d33b236e8",
+        "timestamp": "2026-11-06T12:07:10Z"
+      },
+      "canonical_json": "{\"actor_id\":\"merchant_cdn\",\"actor_type\":\"fulfillment_provider\",\"artifact_type\":\"fulfillment\",\"interaction_channel\":null,\"metadata\":{\"merchant_id\":\"acct_vector_merchant\",\"spec_version\":\"aep-1.0.3-rc.2\"},\"payload\":{\"captured_at\":\"2026-11-06T12:07:10Z\",\"carrier\":\"merchant_cdn\",\"delivered_artifact_digest\":\"sha256:33cbba65cae87963b552f0c0dd3094c2ca9f572578bc0ceead39f238d1b6ae78\",\"delivered_at\":\"2026-11-06T12:07:05Z\",\"delivery_address_hash\":\"sha256:6a5b6b48de01943fb6021011079d975ef78b9a8089b71ff0cfb7a9de6c92d6a8\",\"delivery_address_match\":true,\"fulfillment_id\":\"3d4e5f6a-7b8c-49d0-e1f2-a3b4c5d6e7f8\",\"idempotency_key\":\"ddv-fulfillment-001\",\"platform_order_id\":\"ord_ddv_001\",\"shipped_at\":\"2026-11-06T12:06:30Z\",\"status\":\"delivered\",\"tracking_number\":\"dl_9f8e7d6c5b4a3\",\"tracking_url\":\"https://merchant.example/downloads/dl_9f8e7d6c5b4a3\"},\"previous_hash\":\"sha256:9baf481016245e53eb3dd80fe86811d9b472a0a73cc88eb16b39858d33b236e8\",\"timestamp\":\"2026-11-06T12:07:10Z\"}",
+      "current_hash": "sha256:106ae2d8e5691fb911a9e7457931d3ef649b8fd9d8826d47ae0a46bc72a6f108",
+      "server_signature": "bgGQRdnvIilt7NmYxC96QgTs3Q8u//iuS8Cv6HHCwpEYcpVVlAuab6jpR7JLX2/xnmDBf6KE4LNdkWAa5HIjDw=="
+    }
+  ]
+}

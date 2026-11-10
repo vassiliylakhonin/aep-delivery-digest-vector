@@ -1,0 +1,17 @@
+{
+  "profile_id": "aep-app-profile/delivery-digest-criterion",
+  "profile_version": "0.1.0",
+  "status": "draft",
+  "base_spec_version": "aep-1.0.3-rc.2",
+  "origin": "A-Comm-Tech/a-comm-evidence-protocol Discussion #114; external application profile per the maintainer's read (acceptance and settlement stay with the consuming application).",
+  "summary": "Digital-delivery acceptance by agreed artifact digest. Adds two profile-defined payload fields to rc.2 artifacts. It does not change AEP core hash, signature, or section 5 verification semantics, and it introduces no verifier behavior: the digest comparison is performed by the consuming application.",
+  "defines_fields": {
+    "intent.payload.expected_delivery_artifact_digest": "string, 'sha256:' + 64 lowercase hex. The acceptance criterion: digest of the artifact bytes the buyer and merchant agreed on at intent time. Recorded pre-seal inside the hash input, so the criterion itself is tamper-evident and its earliness is proven by chain position.",
+    "fulfillment.payload.delivered_artifact_digest": "string, 'sha256:' + 64 lowercase hex. Digest of the artifact bytes actually delivered, computed over the exact delivered byte stream."
+  },
+  "digest_rule": "SHA-256 over the exact delivered byte stream, output as 'sha256:' + lowercase hex. The delivered artifact is opaque bytes; no canonicalization is applied to it.",
+  "evaluation_rule": "Compare fulfillment.payload.delivered_artifact_digest with intent.payload.expected_delivery_artifact_digest. Equal: 'delivery meets the agreed digest criterion'. Different: 'delivery fails the agreed digest criterion'. Neither outcome affects the AEP section 5 result; both vectors in this pair verify 'evidence chain valid' under core rules.",
+  "settlement": "Acceptance and settlement decisions stay with the consuming application.",
+  "profile_conformance_note": "Core validators that strip unknown payload fields (reference-implementation strict validation) MUST retain these two fields where this profile is declared; a stripped field only degrades the profile verdict to 'unverifiable', never the core section 5 result.",
+  "outlook": "If a delivered-digest field is added to the core fulfillment artifact (Issue #20, deferred to v1.0.4), revisit whether any verifier behavior it introduces needs a suite vector."
+}
