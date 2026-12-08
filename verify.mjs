@@ -1,7 +1,7 @@
 // Offline verifier for the delivery-digest external-profile vector pair.
 // Usage: node verify.mjs [path-to-aep-repo-vectors-dir]
-// With the repo's vectors/v1.0.3-rc.2 directory as argument it first re-verifies the
-// normative suite vectors (a), (b) and (h), then verifies this package's pair.
+// Optionally replays the official (a), (b), and (h) fixtures for rc.2 or v1.0.3.
+// This package's external profile pair remains an rc.2 fixture.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +13,12 @@ const priv = crypto.createPrivateKey({ key: Buffer.concat([Buffer.from('302e0201
 const pub = crypto.createPublicKey(priv);
 const derivedPubB64 = pub.export({ format: 'der', type: 'spki' }).subarray(-32).toString('base64');
 
+const rc2 = 'aep-1.0.3-rc.2';
+const stable = 'aep-1.0.3';
+const chainTypes = {
+  [rc2]: ['discovery', 'referral', 'intent', 'delegation', 'policy', 'cart', 'authorization', 'fulfillment'],
+  [stable]: ['discovery', 'referral', 'intent', 'policy', 'cart', 'authorization', 'fulfillment'],
+};
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'}  ${label}`); if (!cond) failures++; };
 const digestOf = canon => crypto.createHash('sha256').update(canon, 'utf8').digest();
@@ -40,11 +46,18 @@ function verifyChainFile(file) {
   check('hash recomputation matches stored current_hash', allHash);
   check('hash_chain_intact (previous_hash linkage)', allLink);
   check('signatures_valid (Ed25519 over raw digest bytes)', allSig);
-  const sealOk = v.artifacts.find(a => a.artifact_type === 'authorization').current_hash === v.sealed_bundle_hash;
+  const seal = v.artifacts.find(a => a.artifact_type === 'authorization');
+  const sealOk = Boolean(seal) && seal.current_hash === v.sealed_bundle_hash;
   check('sealed_bundle_hash == authorization current_hash (seal at authorization, §2.5)', sealOk);
-  const complete = v.artifacts.length === 8;
-  check('chain_complete (8 artifacts for ai_referral_agent_session)', complete);
-  const core = { valid: allHash && allLink && allSig, hash_chain_intact: allLink, signatures_valid: allSig, chain_complete: complete };
+  const types = Object.hasOwn(chainTypes, v.spec_version) ? chainTypes[v.spec_version] : null;
+  check('supported fixture version', types !== null);
+  const complete = Boolean(types) && v.transaction_type === 'ai_referral_agent_session'
+    && v.artifacts.length === types.length
+    && v.artifacts.every((art, i) => art.sequence_number === i + 1
+      && art.artifact_type === types[i] && art.hash_input.artifact_type === types[i]);
+  check(`fixture chain shape (${v.spec_version})`, complete);
+  const core = { valid: allCanon && allHash && allLink && allSig && sealOk && complete,
+    hash_chain_intact: allLink, signatures_valid: allSig, chain_complete: complete };
   return { v, core };
 }
 
@@ -69,7 +82,7 @@ function verifyProfile(file) {
 // 1. Normative repo vectors, when the repo vector directory is provided.
 const repoDir = process.argv[2];
 if (repoDir) {
-  console.log('\n== normative rc.2 suite vectors ==');
+  console.log('\n== official fixture replay (a), (b), (h) ==');
   const a = JSON.parse(fs.readFileSync(path.join(repoDir, 'a-genesis.json'), 'utf8'));
   const ca = jcs(a.hash_input);
   check('(a) canonical bytes byte-for-byte', ca === a.canonical_json);
@@ -80,7 +93,17 @@ if (repoDir) {
       check(`(h) ${c.name}`, jcs(input) === c.expected_canonical && hashStr(jcs(input)) === c.expected_sha256);
     }
   }
-  verifyChainFile(path.join(repoDir, 'b-chain.json'));
+  const { v, core } = verifyChainFile(path.join(repoDir, 'b-chain.json'));
+  if (v.spec_version === stable) {
+    const fields = ['chain_id', 'merchant_id', 'session_id_hash', 'spec_version'];
+    check('v1.0.3 fixture has the signed metadata fields', v.artifacts.every(({ hash_input: h }) =>
+      fields.every(key => typeof h.metadata?.[key] === 'string' && h.metadata[key].length > 0)
+        && h.metadata.spec_version === stable
+        && typeof h.payload?.captured_at === 'string' && typeof h.payload?.idempotency_key === 'string'));
+    const actual = { ...core, artifacts_verified: v.artifacts.length };
+    check('v1.0.3 fixture matches expected_verification',
+      Boolean(v.expected_verification) && jcs(actual) === jcs(v.expected_verification));
+  }
 }
 
 // 2. This package's pair.

@@ -23,7 +23,7 @@ digest bytes, seal at the authorization artifact.
 ## Profile fields
 
 - `intent.payload.expected_delivery_artifact_digest`: the acceptance criterion. Recorded pre-seal
-  inside the hash input, so it is tamper-evident and its earliness is proven by chain position.
+  inside the hash input, so it is tamper-evident within the recorded chain. Chain position shows relative ordering, not independently verified wall-clock time or buyer identity.
 - `fulfillment.payload.delivered_artifact_digest`: `sha256:` + lowercase hex over the exact
   delivered byte stream (`delivered-artifact.json` here).
 
@@ -41,16 +41,17 @@ digest bytes, seal at the authorization artifact.
 ## Verify
 
 ```
-node verify.mjs [path-to-repo/vectors/v1.0.3-rc.2]
+node verify.mjs
+node verify.mjs path-to-aep-repo/vectors/v1.0.3-rc.2
+node verify.mjs path-to-aep-repo/vectors/v1.0.3
 ```
 
-With the repo vector directory as argument it first re-verifies the normative suite vectors (a),
-(b) and (h) byte-for-byte, then the pair. For each vector it checks canonical bytes, hash
+With either official vector directory as argument it replays (a), (b), and (h), then verifies the same local rc.2 pair. The stable 1.0.3 upstream fixture has seven artifacts; rc.2 has eight. This check does not migrate the external profile to 1.0.3 or imply general AEP conformance. For each vector it checks canonical bytes, hash
 recomputation, `previous_hash` linkage, Ed25519 signatures, the seal, chain completeness, that the
 recorded delivered digest equals the digest of the delivered bytes, and that both the core result
 and the profile verdict match the expected values declared in the vector file.
 
-Current status: ALL CHECKS PASSED (see `verification-log.txt`).
+The historic rc.2 run is in `verification-log.txt`. CI checks byte-identical regeneration and both upstream fixture sets at [the pinned snapshot](https://github.com/A-Comm-Tech/a-comm-evidence-protocol/tree/7b39d5b046797bbf3e18f155d680de51595d4289/vectors).
 
 ## Note on Issue #20
 

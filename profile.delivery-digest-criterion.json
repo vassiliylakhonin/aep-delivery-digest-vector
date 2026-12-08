@@ -6,7 +6,7 @@
   "origin": "A-Comm-Tech/a-comm-evidence-protocol Discussion #114; external application profile per the maintainer's read (acceptance and settlement stay with the consuming application).",
   "summary": "Digital-delivery acceptance by agreed artifact digest. Adds two profile-defined payload fields to rc.2 artifacts. It does not change AEP core hash, signature, or section 5 verification semantics, and it introduces no verifier behavior: the digest comparison is performed by the consuming application.",
   "defines_fields": {
-    "intent.payload.expected_delivery_artifact_digest": "string, 'sha256:' + 64 lowercase hex. The acceptance criterion: digest of the artifact bytes the buyer and merchant agreed on at intent time. Recorded pre-seal inside the hash input, so the criterion itself is tamper-evident and its earliness is proven by chain position.",
+    "intent.payload.expected_delivery_artifact_digest": "string, 'sha256:' + 64 lowercase hex. The acceptance criterion: digest of the artifact bytes the buyer and merchant agreed on at intent time. Recorded pre-seal inside the hash input, so the criterion is tamper-evident within the recorded chain. Chain position shows relative ordering, not independently verified wall-clock time or buyer identity.",
     "fulfillment.payload.delivered_artifact_digest": "string, 'sha256:' + 64 lowercase hex. Digest of the artifact bytes actually delivered, computed over the exact delivered byte stream."
   },
   "digest_rule": "SHA-256 over the exact delivered byte stream, output as 'sha256:' + lowercase hex. The delivered artifact is opaque bytes; no canonicalization is applied to it.",
