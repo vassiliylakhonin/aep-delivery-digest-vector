@@ -1,0 +1,32 @@
+name: Reproduce delivery fixtures
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify and regenerate the local profile pair
+        run: |
+          node verify.mjs
+          node generate.mjs
+          git diff --exit-code -- vector-c-valid-chain-matching-control.json vector-p-valid-chain-unmet-criterion.json
+      - uses: actions/checkout@v4
+        with:
+          repository: A-Comm-Tech/a-comm-evidence-protocol
+          ref: 7b39d5b046797bbf3e18f155d680de51595d4289
+          path: .upstream-aep
+          persist-credentials: false
+      - name: Replay both official fixture versions
+        run: |
+          node verify.mjs .upstream-aep/vectors/v1.0.3-rc.2
+          node verify.mjs .upstream-aep/vectors/v1.0.3
