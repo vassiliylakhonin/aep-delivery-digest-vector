@@ -40,6 +40,10 @@ digest bytes, seal at the authorization artifact.
 
 ## Verify
 
+Use Node.js 22 (the version used in CI). These commands assume you are in the checkout;
+you can also invoke either script by path from another directory. Local fixtures and generated
+files stay next to the scripts. An optional upstream-vector path is relative to the calling directory.
+
 ```
 node verify.mjs
 node verify.mjs path-to-aep-repo/vectors/v1.0.3-rc.2

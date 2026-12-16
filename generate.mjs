@@ -2,12 +2,13 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { jcs } from './jcs.mjs';
 
-const keys = JSON.parse(fs.readFileSync('keys.json', 'utf8'));
+const fixture = (filename) => new URL(filename, import.meta.url);
+const keys = JSON.parse(fs.readFileSync(fixture('keys.json'), 'utf8'));
 const seed = Buffer.from(keys.seed_base64, 'base64');
 const priv = crypto.createPrivateKey({ key: Buffer.concat([Buffer.from('302e020100300506032b657004220420', 'hex'), seed]), format: 'der', type: 'pkcs8' });
 const pubRawB64 = keys.public_key_base64;
 
-const fileDigest = f => 'sha256:' + crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const fileDigest = f => 'sha256:' + crypto.createHash('sha256').update(fs.readFileSync(fixture(f))).digest('hex');
 const DELIVERED = fileDigest('delivered-artifact.json');
 const EXPECTED = fileDigest('expected-artifact.json');
 console.log('delivered digest:', DELIVERED);
@@ -126,8 +127,8 @@ const C = vectorFile(
   'Vector C (control): identical setup to vector P, but the agreed expected digest equals the digest of the actually delivered bytes. Expected outcomes: AEP core "evidence chain valid" (§5), plus profile verdict "delivery meets the agreed digest criterion". The matching-digest control for the pair (Discussion #114).',
   DELIVERED, 'delivery meets the agreed digest criterion');
 
-fs.writeFileSync('vector-p-valid-chain-unmet-criterion.json', JSON.stringify(P, null, 2) + '\n');
-fs.writeFileSync('vector-c-valid-chain-matching-control.json', JSON.stringify(C, null, 2) + '\n');
+fs.writeFileSync(fixture('vector-p-valid-chain-unmet-criterion.json'), JSON.stringify(P, null, 2) + '\n');
+fs.writeFileSync(fixture('vector-c-valid-chain-matching-control.json'), JSON.stringify(C, null, 2) + '\n');
 console.log('P seal:', P.sealed_bundle_hash);
 console.log('C seal:', C.sealed_bundle_hash);
 console.log('wrote vector P and C');
