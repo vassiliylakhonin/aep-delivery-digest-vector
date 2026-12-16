@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { jcs } from './jcs.mjs';
 
-const keys = JSON.parse(fs.readFileSync('keys.json', 'utf8'));
+const fixture = (filename) => new URL(filename, import.meta.url);
+const keys = JSON.parse(fs.readFileSync(fixture('keys.json'), 'utf8'));
 const seed = Buffer.from(keys.seed_base64, 'base64');
 const priv = crypto.createPrivateKey({ key: Buffer.concat([Buffer.from('302e020100300506032b657004220420', 'hex'), seed]), format: 'der', type: 'pkcs8' });
 const pub = crypto.createPublicKey(priv);
@@ -27,9 +28,9 @@ const hashStr = canon => 'sha256:' + digestOf(canon).toString('hex');
 console.log('== key ==');
 check('derived Ed25519 public key matches keys.json (published test key)', derivedPubB64 === keys.public_key_base64);
 
-function verifyChainFile(file) {
+function verifyChainFile(file, label = file) {
   const v = JSON.parse(fs.readFileSync(file, 'utf8'));
-  console.log(`\n== ${file} ==`);
+  console.log(`\n== ${label} ==`);
   let prev = null, allHash = true, allSig = true, allLink = true, allCanon = true;
   for (const art of v.artifacts) {
     const canon = jcs(art.hash_input);
@@ -62,13 +63,13 @@ function verifyChainFile(file) {
 }
 
 function verifyProfile(file) {
-  const { v, core } = verifyChainFile(file);
+  const { v, core } = verifyChainFile(fixture(file), file);
   const prof = v.application_profile;
   const intent = v.artifacts.find(a => a.artifact_type === 'intent');
   const ful = v.artifacts.find(a => a.artifact_type === 'fulfillment');
   const expected = intent.hash_input.payload[prof.criterion_field.split('.').pop()];
   const observed = ful.hash_input.payload[prof.observed_field.split('.').pop()];
-  const fileDig = 'sha256:' + crypto.createHash('sha256').update(fs.readFileSync(prof.delivered_bytes_file)).digest('hex');
+  const fileDig = 'sha256:' + crypto.createHash('sha256').update(fs.readFileSync(fixture(prof.delivered_bytes_file))).digest('hex');
   check('recorded delivered digest equals sha256 of the delivered bytes', observed === fileDig);
   const verdict = expected === observed ? 'delivery meets the agreed digest criterion' : 'delivery fails the agreed digest criterion';
   console.log(`  criterion (sealed at intent, seq 3): ${expected}`);

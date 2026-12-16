@@ -20,6 +20,12 @@ jobs:
           node verify.mjs
           node generate.mjs
           git diff --exit-code -- vector-c-valid-chain-matching-control.json vector-p-valid-chain-unmet-criterion.json
+      - name: Verify and regenerate from outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          node "$GITHUB_WORKSPACE/verify.mjs"
+          node "$GITHUB_WORKSPACE/generate.mjs"
+          git -C "$GITHUB_WORKSPACE" diff --exit-code -- vector-c-valid-chain-matching-control.json vector-p-valid-chain-unmet-criterion.json
       - uses: actions/checkout@v4
         with:
           repository: A-Comm-Tech/a-comm-evidence-protocol
